@@ -30,6 +30,7 @@
 | **[VISUAL_DIAGRAMS.md](VISUAL_DIAGRAMS.md)** | 8 detailed system diagrams and flows | 20 min |
 | **[EXAMPLE_TIME_TOOL.md](EXAMPLE_TIME_TOOL.md)** | Concrete walkthrough: time tool example | 15 min |
 | **[EXAMPLE_TIME_TOOL_DIAGRAMS.md](EXAMPLE_TIME_TOOL_DIAGRAMS.md)** | Sequence diagrams, timelines, state machines | 15 min |
+| **[EXTEND_BUNDLE_OPTIONS.md](EXTEND_BUNDLE_OPTIONS.md)** | Advisory for adding additional custom bundles which determine the avatar brain to the start-up cli call | 15 min |
 | **[AVATAR_MOUTH_DETECTION_ADVISORY.md](AVATAR_MOUTH_DETECTION_ADVISORY.md)** | **🎬 NEW**: Complete advisory on lip-sync mouth positioning for full-height avatars | 25 min |
 | **[MOUTH_DETECTION_VISUAL_SUMMARY.md](MOUTH_DETECTION_VISUAL_SUMMARY.md)** | **🎬 NEW**: Visual diagrams, decision trees, and risk assessment | 20 min |
 | **[MOUTH_DETECTION_QUICK_REFERENCE.md](MOUTH_DETECTION_QUICK_REFERENCE.md)** | **🎬 NEW**: Quick checklist, implementation plan (5-6 days) | 10 min |
