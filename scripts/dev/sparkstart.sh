@@ -5,6 +5,15 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 PROJECT="sparklive-dev"
+# Optional bundle override.
+if [[ $# -gt 1 ]]; then
+    echo "Usage: $0 [bundle.json]" >&2
+    exit 1
+fi
+
+if [[ $# -eq 1 ]]; then
+    export SPARKLIVE_BUNDLE="$1"
+fi
 
 # Git worktrees store their shared metadata in the main worktree.
 GIT_COMMON_DIR="$(git -C "$REPO_DIR" rev-parse --path-format=absolute --git-common-dir)"
@@ -25,6 +34,7 @@ COMPOSE=(
 echo "Starting SparkLive development environment"
 echo "Repository: $REPO_DIR"
 echo "Git metadata: $GIT_COMMON_DIR"
+echo "Bundle: ${SPARKLIVE_BUNDLE:-configured in deploy/.env}"
 
 "${COMPOSE[@]}" up -d
 

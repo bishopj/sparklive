@@ -329,7 +329,8 @@ def _after_up(profile: str, bot_kind: str) -> str:
 
 
 def cmd_up(args: argparse.Namespace) -> int:
-    bundle = f"{_bundle(args.profile)}.json"
+    #bundle = f"{_bundle(args.profile)}.json"
+    bundle = args.bundle or f"{_bundle(args.profile)}.json"
     env = os.environ.copy()
     env["SPARKLIVE_BUNDLE"] = bundle
     env["SPARKLIVE_ENTITY"] = args.entity
@@ -461,6 +462,11 @@ def main() -> int:
 
     p_up = sub.add_parser("up", help="Launch SparkLive docker compose profile")
     p_up.add_argument("--profile", choices=list(PROFILES.keys()), default="presence")
+    p_up.add_argument(
+        "--bundle",
+        default="",
+        help="Explicit bundle filename, overriding the profile-derived bundle",
+    )
     p_up.add_argument("--entity", default="default")
     p_up.add_argument("--bot-kind", default="")
     p_up.add_argument("--bot-url", default="")
