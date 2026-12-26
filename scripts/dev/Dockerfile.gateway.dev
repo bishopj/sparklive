@@ -1,0 +1,26 @@
+FROM sparklive-gateway:dev
+
+# Development utilities
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git \
+        sudo \
+        bash \
+        curl \
+        ca-certificates \
+        procps \
+        build-essential && \
+    rm -rf /var/lib/apt/lists/*
+
+# Developer account matching netadmin on the DGX host
+RUN groupadd -g 1000 developer && \
+    useradd -m -u 1000 -g 1000 -s /bin/bash developer && \
+    usermod -aG sudo developer && \
+    echo "developer ALL=(ALL) NOPASSWD:ALL" \
+        > /etc/sudoers.d/developer
+
+WORKDIR /app
+
+# Deliberately remain root for the gateway runtime.
+USER root
+

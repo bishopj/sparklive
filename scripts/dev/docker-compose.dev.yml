@@ -1,0 +1,20 @@
+services:
+  glitter:
+    container_name: sparklive-glitter-dev
+
+  gateway:
+    image: sparklive-gateway:dev-tools
+    container_name: sparklive-gateway-dev
+
+    volumes:
+      - /workspace/sparklive-next/gateway:/app/gateway:rw
+      - /workspace/sparklive-next/bridge:/app/bridge:rw
+      - /workspace/sparklive-next/studio:/app/studio:rw
+      - /workspace/sparklive-next/sdk:/app/sdk:rw
+      - /workspace/sparklive-next/web:/app/web:rw
+      - /workspace/sparklive-next/bin:/app/bin:rw
+      - /workspace/sparklive-next/tools:/app/tools:rw
+      - /workspace/sparklive-next/tests:/app/tests:rw
+      - /workspace/sparklive-next:/workspace/sparklive-next:rw
+      - /workspace/sparklive/.git:/workspace/sparklive/.git:rw
+

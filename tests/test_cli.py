@@ -23,7 +23,34 @@ def sparklive(*args: str, env: dict | None = None, check: bool = True) -> subpro
         capture_output=True, text=True, check=check, env={**os.environ, **(env or {})},
     )  # fmt: skip
 
+def test_up_accepts_explicit_bundle(self):
+    result = sparklive(
+        "up",
+        "--bundle",
+        "sparklive-single-box-abliterated.json",
+        "--dry-run",
+    )
 
+    self.assertIn(
+        "SPARKLIVE_BUNDLE=sparklive-single-box-abliterated.json",
+        result.stdout,
+    )
+
+def test_explicit_bundle_overrides_profile(self):
+    result = sparklive(
+        "up",
+        "--profile",
+        "single-box",
+        "--bundle",
+        "sparklive-single-box-abliterated.json",
+        "--dry-run",
+    )
+
+    self.assertIn(
+        "SPARKLIVE_BUNDLE=sparklive-single-box-abliterated.json",
+        result.stdout,
+    )
+    
 class SparkLiveCli(unittest.TestCase):
     def test_install_fetches_the_profiles_bundle_and_then_the_starter_avatar(self):
         packs, avatars = [line for line in sparklive("install", "--profile", "compact", "--dry-run").stdout.splitlines()]
